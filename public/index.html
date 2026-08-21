@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V2Ray Config Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body dir="rtl">
+  <div class="container">
+    <!-- Login/Register Section -->
+    <div id="authSection" class="auth-section">
+      <div class="auth-box">
+        <h1>پنل کانفیگ V2Ray</h1>
+        
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('login')">ورود</button>
+          <button class="tab-btn" onclick="switchTab('register')">ثبت نام</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginTab" class="tab-content active">
+          <form onsubmit="handleLogin(event)">
+            <input type="text" id="loginUsername" placeholder="نام کاربری" required>
+            <input type="password" id="loginPassword" placeholder="رمز عبور" required>
+            <button type="submit">ورود</button>
+            <p id="loginError" class="error-message"></p>
+          </form>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerTab" class="tab-content">
+          <form onsubmit="handleRegister(event)">
+            <input type="text" id="registerUsername" placeholder="نام کاربری" required>
+            <input type="password" id="registerPassword" placeholder="رمز عبور" required>
+            <input type="password" id="registerConfirmPassword" placeholder="تایید رمز عبور" required>
+            <button type="submit">ثبت نام</button>
+            <p id="registerError" class="error-message"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboardSection" class="dashboard-section" style="display: none;">
+      <div class="dashboard-header">
+        <h1>پنل مدیریت کانفیگ</h1>
+        <div class="user-info">
+          <span id="currentUser"></span>
+          <button onclick="handleLogout()">خروج</button>
+        </div>
+      </div>
+
+      <!-- Add New User Form -->
+      <div class="add-user-section">
+        <h2>افزودن کاربر جدید</h2>
+        <form onsubmit="handleAddUser(event)">
+          <div class="form-group">
+            <label>نام کاربری:</label>
+            <input type="text" id="newUsername" placeholder="نام کاربری" required>
+          </div>
+          
+          <div class="form-group">
+            <label>حجم (GB):</label>
+            <input type="number" id="dataLimit" placeholder="مثال: 100" min="1" required>
+          </div>
+          
+          <div class="form-group">
+            <label>تاریخ انقضا:</label>
+            <input type="date" id="expiryDate" required>
+          </div>
+          
+          <button type="submit">افزودن کاربر</button>
+          <p id="addUserError" class="error-message"></p>
+        </form>
+      </div>
+
+      <!-- Users List -->
+      <div class="users-section">
+        <h2>لیست کاربران</h2>
+        <div id="usersList" class="users-list">
+          <p>بارگذاری...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Config Modal -->
+  <div id="configModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>کانفیگ V2Ray</h2>
+      <div id="configDisplay" class="config-display"></div>
+      <button onclick="downloadConfig()">دانلود</button>
+      <button onclick="copyToClipboard()">کپی</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
